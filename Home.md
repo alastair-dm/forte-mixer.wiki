@@ -2,7 +2,7 @@
 
 ## Background
 
-The Forte was released at a similar time to the Scarlett Gen 1 devices, and its USB PID falls within the range of those devices.
+The Forte was released at a similar time to the Scarlett Gen 1 devices, and its USB PID falls within the range of those devices. Unless otherwise stated references to 'scarlett' below refer to the Gen 1 devices, not the Gen 2.
 
 Some aspects of the Forte interface, such as display, are definitely beyond the scope of the alsa mixer interface. Most others probably fit along similar lines to the existing Scarlett.
 
@@ -12,7 +12,7 @@ The Forte Control application was installed on Windows running inside a virtual 
 
 ## Similarities and differences between Scarlett Gen 1 and Forte
 
-Initial inspection of captured USB traffic showed recognisable commands from the existing scarlett_mixer documentation. 
+Initial inspection of captured USB traffic showed recognisable commands from the existing scarlett_mixer documentation. There was no obvious similarity to the Scarlett Gen 2 commands, which are apparently entirely different.
 
 ### Mixer Matrix
 
@@ -20,7 +20,7 @@ The Forte has a 6 in, 4 out mixer matrix with nodes 0x0100 through 0x117. This i
 
 ### Output level settings
 
-Output levels and muting are controlled identically on the Forte.
+Output levels and muting are controlled identically on the Forte and Scarlett.
 
 ### Output and Capture multiplexers
 
@@ -33,6 +33,20 @@ The Forte doesn't appear to have multiple clock sources to switch between. This 
 ### Input selection, gain, pad and other controls
 
 The Forte uses different control codes for the various input controls, and has more things to control than the Scarletts.
+
+## Newly identified control codes
+
+The newly identified control codes all share bRequest 0x03 and wIndex 0x3c, as used by the Scarlett for sync status, peak meters and initiating saving of settings.
+
+0x0004 - 4096 bytes - assumed to be screen data, 64x64 pixels, either indexed or rrrgggbb colour
+0x0005 - ???
+0x0006 - 2 bytes, chan 0,1 and gain 0-? - input preamp gain
+0x0007 - 2 bytes, chan 0,1 and input 0-2 - input selection, mic (0), line (1) or instrument (2) - accompanied by a gain change which is beyond alsa mixer capabilities I think
+0x0008 - 2 bytes, chan 0,1 and state 0,1 - input high pass filter disable/enable
+0x0009 - 2 bytes, chan 0,1 and state 0,1 - input 48v phantom power disable/enable
+0x000a - 2 bytes, chan 0,1 and state 0,1 - input phase invert disable/enable
+0x000b - 2 bytes, chan 0,1 and state 0,1 - input pad disable/enable
+
 
 ## Things not investigated yet
 
