@@ -42,15 +42,22 @@ The Forte uses different control codes for the various input controls, and has m
 
 The newly identified control codes all share bRequest 0x03 and wIndex 0x3c, as used by the Scarlett for sync status, peak meters and initiating saving of settings.
 
+Set:
 * 0x0004 - 4096 bytes - assumed to be screen data, 64x64 pixels, either indexed or rrrgggbb colour
-* 0x0005 - ???
+* 0x0005 - 1 byte - ??? happens twice when connecting, not observed yet otherwise
 * 0x0006 - 2 bytes, chan 0,1 and gain 0-? - input preamp gain
 * 0x0007 - 2 bytes, chan 0,1 and input 0-2 - input selection, mic (0), line (1) or instrument (2) - accompanied by a gain change which is beyond alsa mixer capabilities I think
 * 0x0008 - 2 bytes, chan 0,1 and state 0,1 - input high pass filter disable/enable
 * 0x0009 - 2 bytes, chan 0,1 and state 0,1 - input 48v phantom power disable/enable
 * 0x000a - 2 bytes, chan 0,1 and state 0,1 - input phase invert disable/enable
 * 0x000b - 2 bytes, chan 0,1 and state 0,1 - input pad disable/enable
+* 0x000b - 4 bytes, ??? happens when connecting, paired with 0x000c and same value, in sections doing bus mute and volume
+* 0x000c - 4 bytes, ??? see the 4 byte 0x000b above
+* 0x0013 - 1 byte, ??? - once while connecting
+* 0x00a5 - 8 bytes, ??? - once while connecting
 
+Get:
+* 0x0012 - ??? - once while connecting
 
 ## Things not investigated yet
 
