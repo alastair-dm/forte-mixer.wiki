@@ -45,7 +45,7 @@ The newly identified control codes all share bRequest 0x03 and wIndex 0x3c, as u
 Set:
 * 0x0004 - 4096 bytes - assumed to be screen data, 64x64 pixels, either indexed or rrrgggbb colour
 * 0x0005 - 1 byte - ??? happens twice when connecting, not observed yet otherwise
-* 0x0006 - 2 bytes, chan 0,1 and gain 0-? - input preamp gain
+* 0x0006 - 2 bytes, chan 0,1 and gain 0x00-0x2a? - input preamp gain, seems to have different ranges depending on the input selection. dB increments vary too.
 * 0x0007 - 2 bytes, chan 0,1 and input 0-2 - input selection, mic (0), line (1) or instrument (2) - accompanied by a gain change which is beyond alsa mixer capabilities I think
 * 0x0008 - 2 bytes, chan 0,1 and state 0,1 - input high pass filter disable/enable
 * 0x0009 - 2 bytes, chan 0,1 and state 0,1 - input 48v phantom power disable/enable
