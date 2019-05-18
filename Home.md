@@ -1,5 +1,9 @@
 # Focusrite Forte linux mixer support
 
+## Status
+
+Mixer matrix and output level/mute are working, but not initialised. This means you'll have to alter the settings before what they say reflects reality. Input controls are not yet implemented.
+
 ## Background
 
 The Forte was released at a similar time to the Scarlett Gen 1 devices, and its USB PID falls within the range of those devices. Unless otherwise stated references to 'scarlett' below refer to the Gen 1 devices, not the Gen 2.
